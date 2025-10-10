@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+Class-Path: jme3-networking-3.8.1-stable.jar jme3-core-3.8.1-stable.jar
+
