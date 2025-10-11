@@ -64,7 +64,8 @@ goto :end
 echo Iniciando SERVER e CLIENT...
 start "Server" cmd /k "%JAVA% -jar "%JAR_SERVER%""
 start "Client" cmd /k "%JAVA% -jar "%JAR_CLIENT%""
-start "Gateway" cmd /k "%JAVA% -jar "%JAR_GATEWAY%""
+start "Client" cmd /k "%JAVA% -jar "%JAR_CLIENT%""
+REM start "Gateway" cmd /k "%JAVA% -jar "%JAR_GATEWAY%""
 goto :end
 
 :fail

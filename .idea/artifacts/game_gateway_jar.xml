@@ -3,6 +3,7 @@
     <output-path>$PROJECT_DIR$/out/artifacts/game</output-path>
     <root id="archive" name="game_gateway.jar">
       <element id="module-output" name="game_gateway" />
+      <element id="module-output" name="game_shared" />
     </root>
   </artifact>
 </component>

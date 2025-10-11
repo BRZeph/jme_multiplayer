@@ -1,11 +1,9 @@
 package me.brzeph.client;
 
 
-import com.jme3.network.Client;
-import com.jme3.network.Network;
+import com.jme3.network.*;
 import com.jme3.network.serializing.Serializer;
 import me.brzeph.shared.network.MsgInput;
-import me.brzeph.shared.network.MsgJoin;
 import me.brzeph.shared.network.MsgSnapshot;
 
 import java.io.BufferedReader;
@@ -14,26 +12,27 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
+import static me.brzeph.shared.MainShared.registerSerializers;
+
 public class GameClient {
     private static volatile boolean running = true;
 
     private static List<String> queriedInputs = new ArrayList<>();
 
+    private static Client client;
+
     public static void main(String[] args) {
-        Serializer.registerClass(MsgJoin.class);
-        Serializer.registerClass(MsgInput.class);
-        Serializer.registerClass(MsgSnapshot.class);
+        registerSerializers(args);
 
         String host = "127.0.0.1";
         int tcp = 54555, udp = 54777;
 
-        Client client = initClient(host, tcp, udp);
+        client = initClient(host, tcp, udp);
 
         initShutDownHook(client);
         initClientListener(client);
 
         client.start();
-        client.send(new MsgJoin("Cliente_" + System.currentTimeMillis()));
 
         Thread inputThread = initInputThread(client);
 
@@ -52,11 +51,12 @@ public class GameClient {
                     queriedInputs.clear();
                 }
             } catch (Exception e) {
-                // Se a conexão caiu (ex.: já fechamos), encerra o loop
                 break;
             }
             next += NS;
         }
+
+        System.out.println("stopped running");
 
         // Fecha o cliente (idempotente) e espera a thread de input
         try { client.close(); } catch (Exception ignored) {}
@@ -66,11 +66,11 @@ public class GameClient {
     }
 
     private static void initClientListener(Client client) {
-        client.addMessageListener((source, m) -> {
-            if (m instanceof MsgSnapshot s) {
-                System.out.println("Server message -> " + s.getMsg());
-            }
-        }, MsgSnapshot.class);
+        client.addMessageListener(GameClient::onReceiveMessage, MsgSnapshot.class);
+    }
+
+    public static void onReceiveMessage(Client source, Message m) {
+        System.out.println("Unhandled message: " + m);
     }
 
     private static Client initClient(String host, int tcp, int udp) {
@@ -95,7 +95,7 @@ public class GameClient {
     private static Thread initInputThread(Client client) {
         Thread inputThread = new Thread(() -> {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(System.in))) {
-                System.out.println("[WASD] + ENTER para direção | '/stop' ou 'q' para sair");
+                System.out.println("'/stop' ou 'q' para sair");
                 while (running) {
                     String line = br.readLine();
                     if (line == null) break;
@@ -110,9 +110,10 @@ public class GameClient {
 
                     queriedInputs.add(line);
                 }
+                System.out.println("Connection dropped");
             } catch (Exception ignored) {}
         });
-        // pode ser daemon, mas vamos não-daemon e fazer join():
+        System.out.println("esrkngsakgnawkegn");
         inputThread.start();
         return inputThread;
     }

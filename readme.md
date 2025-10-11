@@ -47,7 +47,7 @@
 
 ---
 
-## 📈 (Opcional) Visão de Sequência
+## 📈 Visão de Sequência
 
 ```mermaid
 sequenceDiagram
