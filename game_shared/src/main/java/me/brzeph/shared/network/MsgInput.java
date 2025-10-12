@@ -5,16 +5,22 @@ import com.jme3.network.serializing.Serializable;
 
 @Serializable
 public class MsgInput extends AbstractMessage {
-    private String msg;
+    private String rawInp;
+    private boolean isPressed;
 
     public MsgInput() {
     }
 
-    public MsgInput(String msg) {
-        this.msg = msg;
+    public MsgInput(String msg, boolean isPressed) {
+        this.rawInp = msg;
+        this.isPressed = isPressed;
     }
 
-    public String getMsg() {
-        return msg;
+    public String getRawInp() {
+        return rawInp;
+    }
+
+    public boolean isPressed() {
+        return isPressed;
     }
 }

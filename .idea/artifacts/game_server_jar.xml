@@ -7,6 +7,12 @@
       <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jmonkeyengine/jme3-networking/3.8.1-stable/jme3-networking-3.8.1-stable.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jmonkeyengine/jme3-core/3.8.1-stable/jme3-core-3.8.1-stable.jar" path-in-jar="/" />
       <element id="module-output" name="game_shared" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jmonkeyengine/jme3-desktop/3.8.1-stable/jme3-desktop-3.8.1-stable.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/github/stephengold/Minie/9.0.1/Minie-9.0.1.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/github/stephengold/Libbulletjme-Windows64/22.0.1/Libbulletjme-Windows64-22.0.1-SpRelease.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/github/stephengold/Heart/9.2.0/Heart-9.2.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/simsilica/sim-math/1.6.0/sim-math-1.6.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jmonkeyengine/jme3-terrain/3.8.1-stable/jme3-terrain-3.8.1-stable.jar" path-in-jar="/" />
     </root>
   </artifact>
 </component>

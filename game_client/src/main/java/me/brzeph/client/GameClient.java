@@ -17,18 +17,13 @@ import static me.brzeph.shared.MainShared.registerSerializers;
 public class GameClient {
     private static volatile boolean running = true;
 
-    private static List<String> queriedInputs = new ArrayList<>();
+    private static List<MsgInput> queriedInputs = new ArrayList<>();
 
     private static Client client;
 
     public static void main(String[] args) {
         registerSerializers(args);
-
-        String host = "127.0.0.1";
-        int tcp = 54555, udp = 54777;
-
-        client = initClient(host, tcp, udp);
-
+        initClient();
         initShutDownHook(client);
         initClientListener(client);
 
@@ -45,8 +40,8 @@ public class GameClient {
             if (now < next) { Thread.onSpinWait(); continue; }
             try {
                 if (!queriedInputs.isEmpty()) {
-                    for (String s : queriedInputs) {
-                        client.send(new MsgInput(s));
+                    for (MsgInput s : queriedInputs) {
+                        client.send(s);
                     }
                     queriedInputs.clear();
                 }
@@ -73,7 +68,10 @@ public class GameClient {
         System.out.println("Unhandled message: " + m);
     }
 
-    private static Client initClient(String host, int tcp, int udp) {
+    private static void initClient() {
+        String host = "127.0.0.1";
+        int tcp = 54555, udp = 54777;
+
         Client client = null;
 
         while(client == null){
@@ -89,7 +87,7 @@ public class GameClient {
                 }
             }
         }
-        return client;
+        GameClient.client = client;
     }
 
     private static Thread initInputThread(Client client) {
@@ -108,7 +106,11 @@ public class GameClient {
                         break;
                     }
 
-                    queriedInputs.add(line);
+                    queriedInputs.add(new MsgInput(line, true));
+                    /*
+                    Replace this with <? implements ActionListener>
+                    captar mensagem no cliente como "nome" e converter para InputAction e fazer MsgInput receber InputAction.
+                     */
                 }
                 System.out.println("Connection dropped");
             } catch (Exception ignored) {}

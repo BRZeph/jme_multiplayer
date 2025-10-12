@@ -1,19 +1,17 @@
 package me.brzeph.server;
 
 import com.jme3.network.*;
-import com.jme3.network.serializing.Serializer;
 import me.brzeph.server.helpers.ClientSession;
-import me.brzeph.server.helpers.CommunicationManager;
+import me.brzeph.server.helpers.communication.CommunicationManager;
 import me.brzeph.server.helpers.SessionManager;
+import me.brzeph.server.world.bootstrap.GameServerApp;
 import me.brzeph.shared.network.MsgInput;
 import me.brzeph.shared.network.MsgSnapshot;
 
 import java.io.IOException;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-import static me.brzeph.server.helpers.InputConsole.initInputConsoleThread;
-import static me.brzeph.server.helpers.InputConsole.logAbove;
+import static me.brzeph.server.helpers.ServerInputConsole.initInputConsoleThread;
+import static me.brzeph.server.helpers.ServerInputConsole.logAbove;
 import static me.brzeph.server.helpers.SessionManager.remove;
 import static me.brzeph.shared.MainShared.registerSerializers;
 
@@ -21,12 +19,18 @@ public class GameServer {
     public static volatile boolean running = true;
 
     private static Server jmeServer;
+    private static GameServerApp gameLoop;
+    public static volatile boolean finishedLoadingGameLoop = false;
 
     public static void main(String[] args) throws Exception {
         initInputConsoleThread(args);
         registerSerializers(args);
+        initJmeWorld(args);
         initJmeServer(args);
-        serverLoop(args);
+    }
+
+    private static void initJmeWorld(String[] args) {
+        gameLoop = GameServerApp.startHeadless();
     }
 
     private static void initJmeServer(String[] args) throws IOException {
@@ -61,30 +65,12 @@ public class GameServer {
                 MsgSnapshot.class, MsgInput.class
         );
 
-        jmeServer.start();
-        logAbove("Servidor on TCP " + tcp + " / UDP " + udp);
-        GameServer.jmeServer = jmeServer;
-    }
-
-    private static void serverLoop(String[] args) {
-        final int TICK = 60;
-        final long TICK_NS = 1_000_000_000L / TICK;
-        long next = System.nanoTime();
-
-        logAbove("Server running");
-
-        while (running) {
-            long now = System.nanoTime();
-            if (now < next) { Thread.onSpinWait(); continue; }
-            frameTick();
-            next += TICK_NS;
+        while (!finishedLoadingGameLoop) {
+            Thread.onSpinWait();
         }
 
-        jmeServer.close();
-    }
-
-
-    private static void frameTick() {
-//        reader.printAbove("Frame tick.");
+        jmeServer.start();
+        logAbove("Server running on TCP " + tcp + " / UDP " + udp);
+        GameServer.jmeServer = jmeServer;
     }
 }

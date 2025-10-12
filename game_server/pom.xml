@@ -19,19 +19,18 @@
     </properties>
 
     <dependencies>
-        <dependency>
-            <groupId>me.brzeph</groupId>
-            <artifactId>game_shared</artifactId>
-        </dependency>
+        <dependency><groupId>me.brzeph</groupId><artifactId>game_shared</artifactId></dependency>
 
-        <dependency>
-            <groupId>org.jmonkeyengine</groupId>
-            <artifactId>jme3-networking</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.jline</groupId>
-            <artifactId>jline</artifactId>
-        </dependency>
+        <!-- Núcleo + desktop + LWJGL3 -->
+        <dependency><groupId>org.jmonkeyengine</groupId><artifactId>jme3-core</artifactId><version>${jme.version}</version></dependency>
+        <dependency><groupId>org.jmonkeyengine</groupId><artifactId>jme3-networking</artifactId><version>${jme.version}</version></dependency>
+        <dependency><groupId>org.jmonkeyengine</groupId><artifactId>jme3-desktop</artifactId><version>${jme.version}</version></dependency>
+        <dependency><groupId>org.jmonkeyengine</groupId><artifactId>jme3-terrain</artifactId><version>${jme.version}</version></dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.github.stephengold/Minie -->
+        <dependency><groupId>com.github.stephengold</groupId><artifactId>Minie</artifactId><version>9.0.1</version></dependency>
+
+        <dependency><groupId>org.jline</groupId><artifactId>jline</artifactId></dependency>
     </dependencies>
 
 </project>
